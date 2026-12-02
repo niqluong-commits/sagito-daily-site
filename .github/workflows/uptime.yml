@@ -1,0 +1,24 @@
+# Checks the Sagito Daily server and public site every 30 minutes. A failed run emails the repository owner
+# (GitHub's default notification for failed workflows). Nothing is stored and no secrets are used.
+name: Uptime
+on:
+  schedule:
+    - cron: '7,37 * * * *'
+  workflow_dispatch:
+permissions: {}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: API server health
+        run: |
+          body=$(curl -fsS --retry 3 --retry-delay 10 --max-time 20 https://api.sagitodaily.app/healthz)
+          echo "$body"
+          test "$body" = '{"ok":true}'
+      - name: Latest edition is served
+        run: curl -fsS --retry 3 --retry-delay 10 --max-time 20 https://api.sagitodaily.app/reader/latest.json
+      - name: Public site
+        run: |
+          curl -fsS --retry 3 --retry-delay 10 --max-time 20 https://www.sagitodaily.app/ | grep -q "Sagito Daily"
+          curl -fsS --retry 3 --retry-delay 10 --max-time 20 -o /dev/null https://www.sagitodaily.app/privacy/
