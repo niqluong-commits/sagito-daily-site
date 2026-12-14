@@ -32,10 +32,21 @@ ul{padding-left:20px;margin:0 0 14px}li{margin:6px 0}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
 .card b{display:block;margin-bottom:4px}
 a{color:var(--blue)}
-.btn{display:inline-block;border:2px solid var(--blue);border-radius:99px;padding:10px 20px;font-weight:700;text-decoration:none;margin:4px 8px 4px 0}
+.get{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 14px}
+/* Store badges are used unaltered; the padding is Apple's required clear space. Google's PNG carries its own, so it is taller to match. */
+a.badge{display:inline-block;padding:6px}
+a.badge img{display:block;height:52px;width:auto}
+a.badge.play{padding:0}
+a.badge.play img{height:77px}
 .brand{display:block;width:min(260px,70vw);height:auto;margin:6px 0 4px}
 .hero{padding:8px 0 4px}
 .soon{color:var(--muted)}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:14px 0 8px}
+@media (max-width:560px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}
+figure{margin:0}
+.gallery a{display:block;border-radius:18px;overflow:hidden;border:1px solid var(--line)}
+.gallery img{display:block;width:100%;height:auto}
+figcaption{margin-top:8px;font-size:15px;font-weight:600}
 footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:15px}
 </style>
 </head>
@@ -48,9 +59,19 @@ footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);color:v
 </div>
 <p class="lede">A daily paper for teenagers. The news in plain words, a quick quiz, a comic, a country to name and a word to learn. Written for ages 12+ and checked by a human editor.</p>
 
-<p>
+<div class="get">
 <span class="soon">Coming soon to iPhone and Android.</span>
-</p>
+</div>
+
+<h2>A look inside</h2>
+<div class="gallery">
+<figure><a href="/assets/shot-home.jpg"><img src="/assets/shot-home.jpg" width="660" height="1434" alt="The home screen with a greeting, a mood check-in and the weather." loading="lazy"></a><figcaption>Start your day</figcaption></figure>
+<figure><a href="/assets/shot-comic.jpg"><img src="/assets/shot-comic.jpg" width="660" height="1434" alt="A four-panel comic called Biggest Weakness in the feed." loading="lazy"></a><figcaption>A comic twice a week</figcaption></figure>
+<figure><a href="/assets/shot-country-game.jpg"><img src="/assets/shot-country-game.jpg" width="660" height="1434" alt="A clue about a country with five answers to choose from." loading="lazy"></a><figcaption>Name the country</figcaption></figure>
+<figure><a href="/assets/shot-country-card.jpg"><img src="/assets/shot-country-card.jpg" width="660" height="1434" alt="A collected country card for Botswana, turned over to show its facts." loading="lazy"></a><figcaption>Collect country cards</figcaption></figure>
+<figure><a href="/assets/shot-heroes.jpg"><img src="/assets/shot-heroes.jpg" width="660" height="1434" alt="A science explainer about winter and the story of Hertha Ayrton." loading="lazy"></a><figcaption>Science and Unsung Heroes</figcaption></figure>
+<figure><a href="/assets/shot-news.jpg"><img src="/assets/shot-news.jpg" width="660" height="1434" alt="The feed with three short news headlines." loading="lazy"></a><figcaption>The news in plain words</figcaption></figure>
+</div>
 
 <h2>What is in it</h2>
 <div class="grid">
@@ -70,6 +91,11 @@ footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);color:v
 <li>You can delete everything we hold about you from inside the app, any time.</li>
 </ul>
 <p>Read the <a href="/privacy">privacy policy</a>, or <a href="/support">get help</a>.</p>
+
+<h2>Get Sagito Daily</h2>
+<div class="get">
+<span class="soon">Coming soon to iPhone and Android.</span>
+</div>
 
 <footer>
 <p>Sagito Daily is made by QNL LTD (company number 09869549). Questions: <a href="mailto:info@sagitodaily.app">info@sagitodaily.app</a>.</p>
