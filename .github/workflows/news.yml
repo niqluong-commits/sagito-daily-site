@@ -1,0 +1,35 @@
+# Copied into niqluong-commits/sagito-daily-site as .github/workflows/news.yml by scripts/publish-site.mjs; edit it in
+# sagito-daily. It picks up newly approved editions and rebuilds the news pages. No secrets.
+name: News pages
+
+on:
+  schedule:
+    - cron: '7,37 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency: news-pages
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node .github/news/news-pages.mjs --out .
+      - name: Publish if anything changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add news sitemap.xml robots.txt
+          git diff --cached --quiet && exit 0
+          git config user.name  "sagito-daily-news"
+          git config user.email "sagito-daily-news@users.noreply.github.com"
+          git commit -m "News pages: rebuild"
+          git push
+          # A push made with the workflow's own token does not start a Pages build by itself.
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
